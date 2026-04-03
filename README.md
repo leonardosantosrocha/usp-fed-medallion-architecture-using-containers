@@ -7,7 +7,7 @@ O projeto proposto durante a disciplina de Fundamentos da Engenharia de Dados te
 ### 🔍 Diagrama de alto nível do projeto
 
 <div style="text-align:center">
-    <img src="docs/0-arquitetura.svg" style="width:1920px; heigth:1080px"/>
+    <img src="docs/0-architecture.svg" style="width:1920px; heigth:1080px"/>
 </div>
 
 ### ✅ Requisitos para reprodução do projeto
@@ -90,7 +90,7 @@ docker ps -a
 
 <img src="docs/5-grafana.png" style="width:1920px; heigth:1080px"/>
 
-13. Resultado final do dashboard construído (disponível para reprodução no diretório './docs/grafana-dashboard.json'):
+13. Resultado final do dashboard construído (disponível para reprodução no diretório './etc/grafana-dashboard.json'):
 
 <img src="docs/6-grafana.png" style="width:1920px; heigth:1080px"/>
 
@@ -100,7 +100,7 @@ docker ps -a
 1. Os containers foram orquestrados para executarem na seguinte ordem: 'postgres-app', 'etl-app' e 'grafana-app':
 
 <div style="text-align:center">
-    <img src="docs/1-arquitetura.svg" style="width:1920px; heigth:1080px"/>
+    <img src="docs/1-architecture.svg" style="width:1920px; heigth:1080px"/>
 </div>
 
 2. No 'postgres-app', como vemos no arquivo 'docker-compose.yml' disponível na raiz do projeto, a imagem oficial do <a href="https://www.postgresql.org/">PostgreSQL 18</a> é utilizada como base para construção do container. Nessa mesma etapa, definimos variáveis como: container-name (para identificação o container); environment (banco de dados, usuário e senha); ports (portas internas e externas); volumes (para armazenamento); networks (para comunicação com outros containers); healthcheck (para sinalizar o status do container).
@@ -191,11 +191,11 @@ CMD ["python", "src/script.py"]
     <img src="docs/3-container.png" style="width:1920px; heigth:1080px"/>
 </div>
 
-<div style="text-align:center">
-    <img src="docs/2-arquitetura.svg" style="width:1920px; heigth:1080px"/>
-</div>
+### 🎲 Modelagem e metadados das tabelas utilizadas para desenvolver o projeto
 
-### 🎲 Metadados da tabela utilizada como sistema origem do projeto
+<div style="text-align:center">
+    <img src="docs/0-modeling.svg" style="width:1920px; heigth:1080px"/>
+</div>
 
 1. tb_dim_datetime
 
@@ -255,6 +255,6 @@ CMD ["python", "src/script.py"]
 
 ### 🆕 Quais foram os principais desafios enfrentados durante o desenvolvimento do projeto
 
-A princípio, havia implementado a <a href="https://github.com/leonardosantosrocha/usp-fed-medallion-architecture">primeira etapa do projeto</a> sem utilizar containers, ou seja, havia uma grande concorrência por recursos (memória + processamento) da minha máquina, o que gerava eventuais gargalos. Com a implementação dos containers, notei que os processos ficaram mais bem isolados e rápidos, uma vez que as imagens possuem apenas as dependências necessárias para rodar o projeto. Durante o processo de adoção dos containers, enfrentei algumas barreiras pois estava utilizando o <a href="https://www.microsoft.com/pt-br/windows/">Windows</a>, porém, depois que migrei para o <a href="https://zorin.com/os/">Zorin OS</a>, notei que as coisas ficaram bem mais tranquilas, em especial, o processo de instalação e configurações do <a href="https://www.docker.com/">Docker</a> e algumas configurações do <a href="VS Code">https://code.visualstudio.com/</a> e dos <a href="https://docs.python.org/3/library/venv.html">ambientes virtuais do Python"</a>.
+A princípio, havia implementado a <a href="https://github.com/leonardosantosrocha/usp-fed-medallion-architecture">primeira etapa do projeto</a> sem utilizar containers, ou seja, havia uma grande concorrência por recursos (memória + processamento) dos processos da minha máquina contra os processos do projeto, o que gerava eventuais gargalos. Com a implementação dos containers, notei que os processos ficaram mais bem isolados e rápidos, uma vez que as imagens criadas possuem apenas as dependências necessárias para rodar o projeto. Durante o processo de adoção dos containers, enfrentei algumas barreiras pois estava utilizando o <a href="https://www.microsoft.com/pt-br/windows/">Windows</a>, porém, depois que migrei para o <a href="https://zorin.com/os/">Zorin OS</a>, notei que as coisas ficaram bem mais tranquilas, em especial, o processo de instalação e configurações do <a href="https://www.docker.com/">Docker</a> e algumas configurações do <a href="VS Code">https://code.visualstudio.com/</a> e dos <a href="https://docs.python.org/3/library/venv.html">ambientes virtuais do Python"</a>.
 
 ---
