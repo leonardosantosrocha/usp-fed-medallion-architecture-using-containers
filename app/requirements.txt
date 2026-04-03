@@ -1,0 +1,5 @@
+dotenv==0.9.9
+duckdb==1.5.1
+great-expectations==1.15.1
+requests==2.33.1
+rich==14.3.3
